@@ -30,6 +30,10 @@ int main(){
                     s = s.substr(2);
                     cnt++;
                 }
+                else if(s[2] == '1'){
+                    s = s.substr(3);
+                    cnt++;
+                }
             }
         }
         else{
