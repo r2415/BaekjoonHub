@@ -14,41 +14,51 @@ int main(){
     cin >> N;
     string s;
     cin >> s;
-    while(!s.empty()){
-        if(s.length()>=3){
-        if(s[0] > '6'){
-            s = s.substr(2);
-            cnt++;
-        }
-        else if(s[0] == '6'){
-            if(s[1]>'4'){
-                s = s.substr(2);
+    int idx =0;
+    while(idx < s.length()){
+            while(s[idx]=='0'){
+                idx--;
+            }
+            if ((s.length() - idx) ==2){
+                idx += 2;
                 cnt++;
             }
-            else if(s[1] == '4'){
-                if(s[2] >'1'){
-                    s = s.substr(2);
-                    cnt++;
+            else if ((s.length() - idx) ==1){
+                idx += 1;
+                cnt++;
+            }
+            else if(s[idx] > '6'){
+                idx += 2;
+                cnt++;
+            }
+            else if(s[idx] == '6'){
+                if(s[idx+1] > '4'){
+                idx += 1;
+                cnt++;
                 }
-                else if(s[2] == '1'){
-                    s = s.substr(3);
+                else if(s[idx+1] == '4'){
+                    if(s[idx+2] > '1'){
+                        idx += 2;
+                        cnt++;
+                    }
+                    else {
+                        idx +=3;
+                        cnt++;
+                    }
+                }
+                else{
+                    idx +=3;
                     cnt++;
                 }
             }
-        }
-        else{
-            s = s.substr(3);
-            cnt++;
-        }
+            
+            else{
+                idx += 3;
+                cnt++;
+            }
     }
-        
-        else{
-            s.clear();
-            cnt++;
-        }
-        
+            
+
+        cout << cnt;
+
     }
-    cout << cnt;
-
-
-}
