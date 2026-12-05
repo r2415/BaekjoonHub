@@ -33,7 +33,7 @@ int main(){
             }
             else if(s[idx] == '6'){
                 if(s[idx+1] > '4'){
-                idx += 1;
+                idx += 2;
                 cnt++;
                 }
                 else if(s[idx+1] == '4'){
