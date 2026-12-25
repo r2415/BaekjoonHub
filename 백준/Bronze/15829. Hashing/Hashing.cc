@@ -11,12 +11,12 @@ int main()
   string s;
   cin >> L>>s;
   long long sum = 0;
-  int r = 1;
+  long long r = 1;
   for (int i = 0; i < L; i++)
   {
     long long tmp = s[i] -'a' +1;
     sum = (sum + tmp *r) % 1234567891;
-    r *= 31;
+    r = (r*31)%1234567891;
   }
   cout << sum;
 }
