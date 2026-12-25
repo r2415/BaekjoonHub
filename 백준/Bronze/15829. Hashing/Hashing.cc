@@ -1,5 +1,4 @@
 #include <iostream>
-#include <cmath>
 
 using namespace std;
 
@@ -12,8 +11,14 @@ int main()
   {
     char tmp;
     cin >> tmp;
-    long long j = tmp - 'a' + 1;
-    sum += static_cast<long long>(j * pow(31, i)) % 1234567891;
+    long long t = tmp - 'a' + 1;
+    for (int j = 0; j < i; j++)
+    {
+      t *= 31;
+      t %= 1234567891;
+    }
+    sum += t;
+    
     sum %= 1234567891;
   }
   cout << sum;
