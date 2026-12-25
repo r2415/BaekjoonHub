@@ -11,10 +11,10 @@ int main()
   for (int i = 0; i < L; i++)
   {
     char tmp;
-    int j;
     cin >> tmp;
-    j = tmp - 'a' + 1;
-    sum += j * pow(31, i);
+    tmp = tmp - 'a' + 1;
+    sum += tmp * pow(31, i);
+    sum %= 1234567891;
   }
-  cout << sum % 1234567891;
+  cout << sum;
 }
