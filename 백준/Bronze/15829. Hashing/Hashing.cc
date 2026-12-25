@@ -1,25 +1,22 @@
 #include <iostream>
+#include <string>
 
 using namespace std;
 
 int main()
 {
+  ios::sync_with_stdio(false);
+  cin.tie(nullptr);
   int L;
-  cin >> L;
+  string s;
+  cin >> L>>s;
   long long sum = 0;
+  int r = 1;
   for (int i = 0; i < L; i++)
   {
-    char tmp;
-    cin >> tmp;
-    long long t = tmp - 'a' + 1;
-    for (int j = 0; j < i; j++)
-    {
-      t *= 31;
-      t %= 1234567891;
-    }
-    sum += t;
-    
-    sum %= 1234567891;
+    long long tmp = s[i] -'a' +1;
+    sum = (sum + tmp *r) % 1234567891;
+    r *= 31;
   }
   cout << sum;
 }
